@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gayakwada Prashanth Kumar — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --accent: #ffffff;
+    --accent-muted: #a1a1aa;
+    --bg: #000000;
+    --bg-2: #09090b;
+    --bg-card: #18181b;
+    --bg-card2: #27272a;
+    --text: #ffffff;
+    --text-muted: #a1a1aa;
+    --text-dim: #71717a;
+    --border: #27272a;
+    --nav-h: 68px;
+    --radius: 12px;
+  }
+  [data-theme="light"] {
+    --accent: #000000;
+    --accent-muted: #52525b;
+    --bg: #ffffff;
+    --bg-2: #fafafa;
+    --bg-card: #f4f4f5;
+    --bg-card2: #e4e4e7;
+    --text: #000000;
+    --text-muted: #52525b;
+    --text-dim: #a1a1aa;
+    --border: #e4e4e7;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+  a { color: var(--text); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.7; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%;
+    background: rgba(var(--bg), 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.2rem; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  #theme-toggle { background: none; border: 1px solid var(--border); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; color: var(--text); }
+
+  /* ── HERO ── */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 6% 50px; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+  .hero-chip { display: inline-block; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1.5rem; }
+  h1.hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1rem; }
+  .hero-bio { color: var(--text-muted); max-width: 550px; margin-bottom: 2rem; }
+  .btn-primary { background: var(--text); color: var(--bg); padding: 0.8rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.85rem; }
+  .btn-ghost { border: 1px solid var(--border); padding: 0.8rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.85rem; margin-left: 10px; }
+  
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+  .stat-n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; }
+  .stat-l { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 6%; }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 3rem; }
+  
+  /* ── CARDS ── */
+  .exp-card, .proj-card, .edu-card { 
+    background: var(--bg-2); 
+    border: 1px solid var(--border); 
+    padding: 2.5rem; 
+    margin-bottom: 1.5rem; 
+    transition: transform 0.2s;
+  }
+  .exp-card:hover, .proj-card:hover { transform: translateY(-5px); border-color: var(--text-dim); }
+  .role-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .company-name { color: var(--text-muted); font-weight: 600; margin-bottom: 1rem; }
+  .tag { display: inline-block; font-size: 0.7rem; border: 1px solid var(--border); padding: 0.2rem 0.6rem; margin-right: 5px; margin-top: 10px; color: var(--text-dim); }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+  .skill-item { padding: 0.5rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 0.9rem; }
+
+  /* ── CONTACT ── */
+  #contact { text-align: center; background: var(--bg-2); }
+  .contact-email { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 3rem); margin: 2rem 0; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-bio { margin: 0 auto 2rem; }
+    .hero-stats { justify-content: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">GPK</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button id="theme-toggle">🌙</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-chip">Mechanical Engineer · NDT Certified</div>
+      <h1 class="hero-name">Gayakwada<br/>Prashanth Kumar</h1>
+      <p class="hero-bio">
+        Specializing in Non-Destructive Testing and Quality Assurance. Hands-on experience at Tata Lockheed Martin Aerostructures Limited. Expert in CAD design and industrial engineering operations.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">Experience</a>
+        <a href="mailto:gayakwadprashanthrao6@gmail.com" class="btn-ghost">Contact</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">9.01</div><div class="stat-l">B.Tech CGPA</div></div>
+        <div><div class="stat-n">02</div><div class="stat-l">Internships</div></div>
+        <div><div class="stat-n">NDT</div><div class="stat-l">Level II Prep</div></div>
+      </div>
+    </div>
+    <div style="font-family: 'Playfair Display', serif; font-size: 8rem; opacity: 0.1; user-select: none;">GP</div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-title reveal">Experience</div>
+  <div class="exp-card reveal">
+    <div class="role-title">Quality Department Intern — NDT</div>
+    <div class="company-name">Tata Lockheed Martin Aerostructures Limited, Hyderabad (6 Months)</div>
+    <p>Ultrasonic Inspection and structural integrity evaluation for aerospace components. Gained expertise in aerospace quality standards and precision testing.</p>
+    <div class="tag">NDT</div><div class="tag">Ultrasonic Testing</div><div class="tag">Aerospace</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="role-title">Engineering Intern</div>
+    <div class="company-name">Signode India Limited (1 Month)</div>
+    <p>Exposure to industrial manufacturing processes, transit packaging systems, and high-volume production quality standards.</p>
+    <div class="tag">Manufacturing</div><div class="tag">Operations</div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-title reveal">Technical Arsenal</div>
+  <div class="skills-grid">
+    <div class="reveal">
+      <h3 style="margin-bottom: 1rem; font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim);">Design & CAD</h3>
+      <div class="skill-item">AutoCAD <span>Expert</span></div>
+      <div class="skill-item">SolidWorks <span>Proficient</span></div>
+      <div class="skill-item">PTC CREO <span>Advanced</span></div>
+      <div class="skill-item">Fusion 360 <span>Proficient</span></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-bottom: 1rem; font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim);">Testing & QC</h3>
+      <div class="skill-item">Ultrasonic Testing <span>Level II</span></div>
+      <div class="skill-item">Destructive Testing <span>Hands-on</span></div>
+      <div class="skill-item">Quality Control <span>Standard</span></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-bottom: 1rem; font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim);">Computation</h3>
+      <div class="skill-item">Python <span>Intermediate</span></div>
+      <div class="skill-item">C Language <span>Basics</span></div>
+      <div class="skill-item">MS Office <span>Advanced</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-title reveal">Projects</div>
+  <div class="proj-card reveal">
+    <div class="role-title">Aero Scoot</div>
+    <div class="company-name">Urban Electric Mobility Solutions</div>
+    <p>Design and fabrication of a compact electric scooter. Integrated aerodynamic principles with sustainable electric drivetrain design for city environments.</p>
+    <div class="tag">EV Design</div><div class="tag">Fabrication</div><div class="tag">Aerodynamics</div>
+  </div>
+  <div class="proj-card reveal">
+    <div class="role-title">Automatic Rain Sensing Wipers</div>
+    <div class="company-name">Smart Automotive Systems</div>
+    <p>Automated system using sensor technology to detect rainfall intensity and adjust wiper speeds. Focus on electro-mechanical actuation.</p>
+    <div class="tag">Automation</div><div class="tag">Sensors</div><div class="tag">Automotive</div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-title reveal">Education</div>
+  <div class="edu-card reveal">
+    <div class="role-title">B.Tech in Mechanical Engineering</div>
+    <div class="company-name">SR University, Warangal | CGPA: 9.01</div>
+    <p>2023 – 2026 (Pursuing)</p>
+  </div>
+  <div class="edu-card reveal">
+    <div class="role-title">Diploma in Mechanical Engineering</div>
+    <div class="company-name">J.N. Govt. Polytechnic, Hyderabad | GPA: 9.37</div>
+    <p>2020 – 2023</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="hero-chip">Get in Touch</div>
+    <div class="contact-email">gayakwadprashanthrao6@gmail.com</div>
+    <p style="color: var(--text-dim); margin-bottom: 2rem;">Available for Mechanical Engineering, NDT, and Quality roles.</p>
+    <div style="display: flex; justify-content: center; gap: 20px;">
+      <a href="tel:+916304009778" class="btn-primary">Call Now</a>
+      <a href="https://www.linkedin.com/in/prashanth0608/" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer style="padding: 40px 6%; border-top: 1px solid var(--border); text-align: center; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em;">
+  Designed & Built for Gayakwada Prashanth Kumar © 2026
+</footer>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  toggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.textContent = isDark ? '☀️' : '🌙';
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
